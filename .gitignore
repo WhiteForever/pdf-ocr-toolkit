@@ -1,0 +1,9 @@
+# OCR outputs
+input_pdfs/ocr_out/
+
+# User input PDFs (may contain copyrighted files)
+input_pdfs/*.pdf
+
+# Python cache
+__pycache__/
+*.pyc
