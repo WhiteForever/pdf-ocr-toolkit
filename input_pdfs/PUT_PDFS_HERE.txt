@@ -1,0 +1,2 @@
+Put your scanned/image PDFs in this folder, then run run_ocr.bat or run_ocr.ps1.
+Outputs will be saved to input_pdfs/ocr_out/.
