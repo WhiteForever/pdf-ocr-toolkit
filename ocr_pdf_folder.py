@@ -141,7 +141,8 @@ def main():
     ap.add_argument("--optimize", type=int, default=3, choices=[0, 1, 2, 3], help="Optimization level 0-3 (default 3).")
     ap.add_argument("--output-type", default="pdf", choices=["pdf", "pdfa"], help="Output type: pdf or pdfa.")
     ap.add_argument("--force-ocr", action="store_true", help="Force OCR even if text exists.")
-    ap.add_argument("--skip-text", action="store_true", help="Skip pages that already have text.")
+    ap.add_argument("--skip-text", action="store_true", default=True, help="Skip pages that already have text.")
+    ap.add_argument("--no-skip-text", action="store_true", help="Do not skip pages that already have text.")
     ap.add_argument("--overwrite", action="store_true", help="Overwrite existing output PDFs.")
     args = ap.parse_args()
 
@@ -212,7 +213,7 @@ def main():
                 clean=clean,
                 optimize=args.optimize,
                 force_ocr=args.force_ocr,
-                skip_text=args.skip_text,
+                skip_text=(False if getattr(args, 'no_skip_text', False) else args.skip_text),
                 output_type=args.output_type,
             )
 
